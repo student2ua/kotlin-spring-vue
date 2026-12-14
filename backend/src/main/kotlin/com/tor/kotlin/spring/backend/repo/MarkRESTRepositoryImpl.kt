@@ -1,6 +1,6 @@
 package com.tor.kotlin.spring.backend.repo
 
-import com.tor.kotlin.spring.backend.jaas.model.SaveMarkDTO
+import com.tor.kotlin.spring.backend.jaas.model.*
 import org.slf4j.LoggerFactory
 import java.util.*
 
@@ -22,6 +22,36 @@ class MarkRESTRepositoryImpl : MarkRESTRepository {
 
     override fun getHandsontable(humanId: Int, subjId: Int, lessonTypeId: Int, psgId: Int): String =
             this::class.java.classLoader.getResource("handsontable.json").readText()
+
+    override fun getGradebook(humanId: Int, subjId: Int, lessonTypeId: Int, psgId: Int): GradebookDTO {
+        // The demo backend serves the real production snapshot converted by the
+        // same algorithm that has to be added to the ECWO server. It keeps the
+        // legacy `seId/tocId` field codes, fractional marks and attendance.
+        val json = this::class.java.classLoader.getResource(HANDSONTABLE_RESOURCE)?.readText()
+                ?: throw IllegalStateException("$HANDSONTABLE_RESOURCE is not found in the classpath")
+
+        val dto = HandsontableGradebookConverter.fromJson(json)
+
+        // The demo table is static, so meta is filled from the current selection.
+        dto.meta = GradebookMetaDTO(
+                subject = NamedRefDTO(subjId, subjectName(subjId)),
+                lessonType = NamedRefDTO(lessonTypeId, lessonTypeName(lessonTypeId)),
+                group = NamedRefDTO(psgId, groupName(psgId)),
+                semester = SemesterDTO(DEMO_YEAR, DEMO_SEMESTER)
+        )
+
+        return dto
+    }
+
+    private fun subjectName(id: Int): String = dataMap.keys
+            .firstOrNull { it.first == id }?.second ?: "Предмет $id"
+
+    private fun lessonTypeName(id: Int): String = dataMap.values
+            .flatten()
+            .firstOrNull { it.first == id }?.second ?: "Заняття $id"
+
+    private fun groupName(id: Int): String = GROUPS
+            .firstOrNull { it.first == id }?.second ?: "Група $id"
 
 
     override fun getSubjects(humanId: Int): List<Pair<Int, String>> = dataMap.keys.toList().sortedBy { it.second }
@@ -46,6 +76,15 @@ class MarkRESTRepositoryImpl : MarkRESTRepository {
     }
 
     companion object {
+        private const val HANDSONTABLE_RESOURCE = "handsontable.json"
+        private const val DEMO_YEAR = "2026/2027"
+        private const val DEMO_SEMESTER = 1
         private val logger = LoggerFactory.getLogger(MarkRESTRepositoryImpl::class.java)
+        private val GROUPS = listOf(
+                Pair(1, "Слизерин"),
+                Pair(2, "Гриффиндор"),
+                Pair(3, "Пуффендуй"),
+                Pair(4, "Когтевран")
+        )
     }
 }

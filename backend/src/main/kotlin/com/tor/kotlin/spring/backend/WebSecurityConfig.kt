@@ -118,12 +118,16 @@ class WebSecurityConfig : WebSecurityConfigurerAdapter() {
                         "/",                  // корень SPA
                         "/index.html",       // главный HTML
                         "/favicon.ico",
+                        "/favicon.svg",
                         "/manifest.json",
                         "/robots.txt",
-                        "/static/**",        // Vue-ресурсы
+                        "/static/**",        // Vue-ресурсы (старый frontend)
+                        "/assets/**",        // Vite-ресурсы (frontend3)
                         "/logo_logo.png",    // ручная копия
                         "/logo_logo128.gif", // ручная копия
                         "/login" ,                    // важно: разрешить фронтовую страницу
+                        "/home",                      // SPA-маршрут frontend3
+                        "/grades",                    // SPA-маршрут frontend3
                         "/actuator/**",              //  разрешить Actuator
                         "/swagger-ui.html",          //  Swagger UI
                         "/swagger-ui/**",            // если SpringFox 3+

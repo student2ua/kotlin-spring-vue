@@ -29,7 +29,7 @@ import java.io.IOException
  * User: tor
  * Date: 04.11.2019
  * Time: 20:23
- * To change this template use File | Settings | File Templates.
+ * https://youtu.be/CbI_EQ59Sy8?t=2043
  */
 @RunWith(SpringRunner::class)
 //@DataJpaTest
@@ -50,20 +50,48 @@ class AuthControllerTest {
     fun authenticateUser() {
         val request = MockMvcRequestBuilders
                 .post("http://localhost:8080/api/auth/signin")
-                .content(convertObjectToJsonString(LoginUser("tor","optom")))
+                .content(convertObjectToJsonString(LoginUser("tor", "optom")))
                 .contentType(MediaType.APPLICATION_JSON_UTF8)
-     mockMvc.perform(request) // Выполняем запрос
+        mockMvc.perform(request) // Выполняем запрос
+                .andDo(MockMvcResultHandlers.print())
+                .andExpect(MockMvcResultMatchers.status().isOk) // Ожидаем http статус 200 OK
+                .andExpect(MockMvcResultMatchers.content().contentType(MediaType.APPLICATION_JSON_UTF8))
+
+//                .andExpect(jsonPath("$", hasSize<Int>(1)))
+                .andExpect(jsonPath("$.accessToken", `is`(notNullValue())))
+                .andExpect(jsonPath("$.type", `is`("Bearer")))
+                .andExpect(jsonPath("$.username", `is`("tor")))
+//                .andExpect(jsonPath("$.authorities[:1].authority", `is`("ROLE_ADMIN")))
+                .andExpect(jsonPath("$.authorities[:1].authority", `is`(notNullValue())))
+//                .andExpect(MockMvcResultMatchers.content().json(passedJsonString, true))
+//            "username":"tor","authorities":[{"authority":"ROLE_ADMIN"}],"type":"Bearer"}
+    }
+
+    @Test
+    fun authenticateUser_test() {
+        val request = MockMvcRequestBuilders
+                .post("http://localhost:8080/api/auth/signin")
+                .content(convertObjectToJsonString(LoginUser("forTest", "testpass")))
+                .contentType(MediaType.APPLICATION_JSON_UTF8)
+        mockMvc.perform(request) // Выполняем запрос
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(MockMvcResultMatchers.content().contentType(MediaType.APPLICATION_JSON_UTF8))
                 .andExpect(MockMvcResultMatchers.status().isOk) // Ожидаем http статус 200 OK
 //                .andExpect(jsonPath("$", hasSize<Int>(1)))
                 .andExpect(jsonPath("$.accessToken", `is`(notNullValue())))
                 .andExpect(jsonPath("$.type", `is`("Bearer")))
-                .andExpect(jsonPath("$.username",`is`("tor")))
+                .andExpect(jsonPath("$.username", `is`("forTest")))
 //                .andExpect(jsonPath("$.authorities[:1].authority", `is`("ROLE_ADMIN")))
                 .andExpect(jsonPath("$.authorities[:1].authority", `is`(notNullValue())))
-//                .andExpect(MockMvcResultMatchers.content().json(passedJsonString, true))
-//            "username":"tor","authorities":[{"authority":"ROLE_ADMIN"}],"type":"Bearer"}
+    }
+
+    @Test
+    fun logout() {
+        val request = MockMvcRequestBuilders
+                .delete("http://localhost:8080/api/auth/signin")
+        mockMvc.perform(request)
+                .andDo(MockMvcResultHandlers.print())
+                .andExpect(MockMvcResultMatchers.status().isOk)
     }
 
     @Test

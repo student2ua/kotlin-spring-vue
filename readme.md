@@ -1,17 +1,17 @@
 ## Kotlin + Spring Boot + Vue.js
 - [backend](./backend/readme.md) Kotlin 1.2.71,  SpringBoot 2.1.3 , Spring v5.1.5
-- [frontend](./frontend/README.md) Vue 2
+- [frontend3](./frontend3/README.md) Vue 3 + Vite (основний SPA)
+- [frontend](./frontend/README.md) Vue 2 (legacy, не входить у Maven reactor)
 
 ### for start
-`mvn --projects frontend clean install`
+`mvn clean install -DskipTests`
 
-`mvn --projects backend clean spring-boot:run`
+`mvn --projects backend spring-boot:run`
 
 #### start in develop mode
-- `npm build` 
-- `mvn --projects backend clean spring-boot:run`
-- `npm serve`
-- open http://localhost:8081/openAPI/#
+- backend: `mvn --projects backend spring-boot:run`
+- frontend3: `cd frontend3`, `npm install`, `npm run dev`
+- open http://localhost:5173/ (dev) або http://localhost:8080/openAPI/ (після збірки)
 
 ### to read
 - [Vue Creating a Project](https://cli.vuejs.org/guide/creating-a-project.html)
@@ -43,6 +43,7 @@
 - http://localhost:8080/openAPI/swagger-ui.html
 - http://localhost:8080/openAPI/v2/api-docs
 - http://localhost:8080/openAPI/actuator
+- http://localhost:8080/openAPI/h2-console/
 ### credentials
 "forTest", "testpass"
 ### todo

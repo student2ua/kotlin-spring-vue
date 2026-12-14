@@ -1,0 +1,9 @@
+node/
+node_modules/
+target/
+dist/
+test-results/
+playwright-report/
+blob-report/
+*.local
+.DS_Store

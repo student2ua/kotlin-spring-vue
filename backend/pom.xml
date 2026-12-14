@@ -40,6 +40,10 @@
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
         <dependency>
+            <groupId>org.springframework.session</groupId>
+            <artifactId>spring-session-jdbc</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.fasterxml.jackson.module</groupId>
             <artifactId>jackson-module-kotlin</artifactId>
         </dependency>
@@ -63,6 +67,11 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+      <!--  <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>-->
 
     <!--    <dependency>
             <groupId>org.postgresql</groupId>
@@ -160,16 +169,17 @@
                             <overwrite>true</overwrite>
                             <resources>
                                 <resource>
-                                    <directory>${project.parent.basedir}/frontend/target/dist</directory>
+                                    <directory>${project.parent.basedir}/frontend3/target/dist</directory>
                                     <includes>
-                                        <include>static/**</include>
-                                        <include>.well-known/**</include>
                                         <include>index.html</include>
+                                        <include>assets/**</include>
                                         <include>favicon.ico</include>
+                                        <include>favicon.svg</include>
                                         <include>manifest.json</include>
+                                        <include>robots.txt</include>
+                                        <include>.well-known/**</include>
                                         <include>logo_logo.png</include>
                                         <include>logo_logo128.gif</include>
-                                        <include>robots.txt</include>
                                     </includes>
                                 </resource>
                             </resources>

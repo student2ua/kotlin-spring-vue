@@ -1,0 +1,39 @@
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.text-muted {
+  opacity: 0.7;
+}
+
+/* vxe-table ships its own palette; map it to the active Vuetify theme. */
+.vxe-table {
+  --vxe-ui-font-color: rgba(var(--v-theme-on-surface), 0.87);
+  --vxe-ui-font-primary-color: rgb(var(--v-theme-primary));
+  --vxe-ui-layout-background-color: rgb(var(--v-theme-surface));
+  --vxe-ui-table-header-background-color: rgba(
+    var(--v-theme-on-surface),
+    0.05
+  );
+  --vxe-ui-table-border-color: rgba(var(--v-theme-on-surface), 0.14);
+  --vxe-ui-table-row-hover-background-color: rgba(
+    var(--v-theme-on-surface),
+    0.07
+  );
+  --vxe-ui-table-row-striped-background-color: rgba(
+    var(--v-theme-on-surface),
+    0.03
+  );
+}

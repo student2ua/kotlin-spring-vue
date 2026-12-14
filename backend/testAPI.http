@@ -1,5 +1,6 @@
 # @name=авторизируемся
-POST http://localhost:8080/openAPI/api/auth/signin  HTTP/1.1
+# @env dev
+POST {{baseUrl}}/api/auth/signin  HTTP/1.1
 Content-Type: application/json;charset=UTF-8
 Accept: application/json, text/plain, */*
 
@@ -19,8 +20,9 @@ Accept: application/json, text/plain, */*
 
 
 ###
+# @env dev
 # @name=получаем список предметов
-GET http://localhost:8080/openAPI/api/mark/rest/v199/subjects HTTP/1.1
+GET {{baseUrl}}/api/mark/rest/v199/subjects HTTP/1.1
 Authorization: Bearer {{auth_token}}
 
 > {%
@@ -59,8 +61,9 @@ Authorization: Bearer {{auth_token}}
     %}
 
 ###
+# @env dev
 # @name=список типов
-GET http://localhost:8080/openAPI/api/mark/rest/v199/subjects/{{sid}}/lessontypes HTTP/1.1
+GET {{baseUrl}}/api/mark/rest/v199/subjects/{{sid}}/lessontypes HTTP/1.1
 Authorization: Bearer {{auth_token}}
 
 > {%
@@ -90,8 +93,10 @@ Authorization: Bearer {{auth_token}}
 
     %}
 
-###  @name Planned groups
-GET http://localhost:8080/openAPI/api/mark/rest/v199/subjects/{{sid}}/lessontypes/{{ltid}}/psgs
+###
+# @env dev
+# @name Planned groups
+GET {{baseUrl}}/api/mark/rest/v199/subjects/{{sid}}/lessontypes/{{ltid}}/psgs
 Authorization: Bearer {{auth_token}}
 
 > {%
@@ -192,6 +197,39 @@ Authorization: Bearer {{auth_token}}
         client.log("col: " + JSON.stringify(jsonData.col));
         client.log("rows: " + JSON.stringify(jsonData.rows));
         client.log("studentNames: " + JSON.stringify(studentNames));
+    });
+    %}
+
+###
+# @env dev
+# @name=logout
+DELETE {{baseUrl}}/api/auth/signin HTTP/1.1
+Authorization: Bearer {{auth_token}}
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 200, "Response status is not 200");
+    });
+    %}
+
+###
+# @env dev
+# @name=gradebook
+GET {{baseUrl}}/api/mark/rest/v199/subjects/{{sid}}/lessontypes/{{ltid}}/psgs/{{psgid}}/gradebook
+Authorization: Bearer {{auth_token}}
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 200, "Response status is not 200");
+    });
+    client.test("Gradebook structure", function() {
+        var data = response.body;
+        client.assert(data.lessons instanceof Array && data.lessons.length > 0, "lessons is empty");
+        client.assert(data.students instanceof Array && data.students.length > 0, "students is empty");
+        client.assert(data.lessons[0].absentField, "absentField is missing");
+        client.assert(data.lessons[0].absentValue, "absentValue is missing");
+        client.assert(data.lessons[0].grades instanceof Array, "grades is not an array");
+        client.assert(data.students[0].values && typeof data.students[0].values === "object", "values is missing");
     });
     %}
 
