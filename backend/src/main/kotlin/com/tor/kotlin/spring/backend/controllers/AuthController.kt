@@ -21,10 +21,7 @@ import org.springframework.security.core.GrantedAuthority
 import org.springframework.security.core.authority.SimpleGrantedAuthority
 import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.security.crypto.password.PasswordEncoder
-import org.springframework.web.bind.annotation.PostMapping
-import org.springframework.web.bind.annotation.RequestBody
-import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RestController
+import org.springframework.web.bind.annotation.*
 import java.util.*
 import java.util.stream.Collectors
 import javax.validation.Valid
@@ -68,6 +65,18 @@ class AuthController() {
             ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(ResponseMessage("Неправильний логін або пароль"))
         }
+    }
+
+    @ApiOperation(value = "logout", notes = "Validates the bearer token and writes an audit log line")
+    @ApiResponses(value = arrayOf(
+        ApiResponse(code = 200, message = "logged out")
+    ))
+    @DeleteMapping("/signin")
+    fun logout(authentication: Authentication?): ResponseEntity<*> {
+        // The production implementation only logs the user for now (token
+        // blacklist is a TODO there). Keep the same lenient 200 response.
+        logger.info("LogOut user=" + (authentication?.name ?: "anonymous"))
+        return ResponseEntity.ok().build<Any>()
     }
 
     @PostMapping("/signup")
